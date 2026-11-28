@@ -1,0 +1,9 @@
+{
+  "name": "tape-operator-watch-party-relay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small WebSocket relay for synchronized playback state",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "ws": "^8.18.0" }
+}

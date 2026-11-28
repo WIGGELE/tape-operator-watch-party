@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Watch Party</title>
+  <style>
+    body{font:14px system-ui,sans-serif;width:320px;padding:14px;background:#151922;color:#eef2f8}
+    h2{margin:0 0 12px;font-size:18px}label{display:block;margin:10px 0 4px;color:#b9c3d2}
+    input{box-sizing:border-box;width:100%;padding:9px;border:1px solid #3b4658;border-radius:7px;background:#202938;color:white}
+    button{padding:9px 11px;border:0;border-radius:7px;background:#7aa7ff;color:#101827;font-weight:650;cursor:pointer}
+    button.secondary{background:#303c50;color:#eef2f8}
+    .row{display:flex;gap:8px;margin-top:12px}.row button{flex:1}
+    #status{white-space:pre-line;margin-top:12px;padding:9px;border-radius:7px;background:#202938;line-height:1.45}
+    small{color:#aab5c5;display:block;margin-top:10px;line-height:1.4}
+    .invite{margin-top:12px;padding-top:10px;border-top:1px solid #354052}
+  </style>
+</head>
+<body>
+  <h2>🎬 Watch Party</h2>
+  <label for="server">Адрес WebSocket-сервера</label>
+  <input id="server" value="ws://localhost:3000" spellcheck="false">
+  <label for="room">Код комнаты</label>
+  <input id="room" placeholder="Например, A7K9Q2" maxlength="10">
+  <label for="name">Твоё имя</label>
+  <input id="name" placeholder="Гость" maxlength="24">
+  <div class="row">
+    <button id="generate">Новая комната</button>
+    <button id="connect">Подключиться</button>
+  </div>
+  <div class="invite">
+    <label for="invite">Ссылка-приглашение</label>
+    <input id="invite" readonly placeholder="Сначала создай комнату">
+    <div class="row"><button id="copy" class="secondary">Скопировать ссылку</button></div>
+  </div>
+  <div class="row"><button id="disconnect" class="secondary">Отключиться</button></div>
+  <div id="status">Не подключено</div>
+  <small>Первый участник становится ведущим. Он управляет Play/Pause и перемоткой, остальные синхронизируются. У друга должно быть установлено расширение и открыт тот же источник видео. Ссылка работает только с публичным адресом сервера; localhost доступен только на твоём ПК.</small>
+  <script src="popup.js"></script>
+</body>
+</html>
